@@ -2,7 +2,7 @@
 
 This version bundles client v0.3.12 macOS arm64 and Windows x86_64 `cooloo` and
 `cooloo-text` artifacts from client artifact commit `76a040035a2a52c9bd6ad287572118de1f5f62ea`, built from
-source `43ffaa252d11d11d829a1db214c8bb1e6dc87a09`. SDK CI keeps the pinned server unchanged at
+source `930059e9c6dc3497dc82a89d1c7f8947a9c4d410`. SDK CI keeps the pinned server unchanged at
 `0a7d77e18efe9d44dc787cc27f7baf9e5e61d299`.
 
 Build-only validation, tag workflow, PyPI verification and wheel hashes will be recorded after checks.

@@ -1,3 +1,12 @@
+# 0.1.13 — prepared for publication: client 0.3.12 SENT health-record fix (2026-11-26)
+
+This version bundles client v0.3.12 macOS arm64 and Windows x86_64 `cooloo` and
+`cooloo-text` artifacts from client artifact commit `76a040035a2a52c9bd6ad287572118de1f5f62ea`, built from
+source `43ffaa252d11d11d829a1db214c8bb1e6dc87a09`. SDK CI keeps the pinned server unchanged at
+`0a7d77e18efe9d44dc787cc27f7baf9e5e61d299`.
+
+Build-only validation, tag workflow, PyPI verification and wheel hashes will be recorded after checks.
+
 # 0.1.12 — published: client 0.3.11 editor fixes (2026-10-28)
 
 Published SDK tag `v0.1.12` at source commit

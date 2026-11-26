@@ -1,8 +1,8 @@
 {
   "client_repository": "cooloo-app/client",
-  "client_commit": "ee681971a2e0fc870c61de2ff2335aa338eea492",
-  "client_source_commit": "921bdd6bf7820e00814d1d4d1a3578837b0348bc",
-  "client_version": "0.3.11",
+  "client_commit": "76a040035a2a52c9bd6ad287572118de1f5f62ea",
+  "client_source_commit": "43ffaa252d11d11d829a1db214c8bb1e6dc87a09",
+  "client_version": "0.3.12",
   "server_repository": "cooloo-app/server",
   "server_commit": "0a7d77e18efe9d44dc787cc27f7baf9e5e61d299",
   "artifacts": {

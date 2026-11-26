@@ -1,11 +1,20 @@
-# 0.1.13 — prepared for publication: client 0.3.12 SENT health-record fix (2026-11-26)
+# 0.1.13 — published: client 0.3.12 SENT health-record fix (2026-11-26)
 
-This version bundles client v0.3.12 macOS arm64 and Windows x86_64 `cooloo` and
-`cooloo-text` artifacts from client artifact commit `76a040035a2a52c9bd6ad287572118de1f5f62ea`, built from
-source `930059e9c6dc3497dc82a89d1c7f8947a9c4d410`. SDK CI keeps the pinned server unchanged at
-`0a7d77e18efe9d44dc787cc27f7baf9e5e61d299`.
+Published SDK tag `v0.1.13` at source commit `716fe2d5ad45a2a53d349187709a5062a79a3b28`.
+Build-only validation: https://github.com/cooloo-app/python-sdk/actions/runs/45756406629
+Tag publication and final PyPI verification: https://github.com/cooloo-app/python-sdk/actions/runs/45756711758
 
-Build-only validation, tag workflow, PyPI verification and wheel hashes will be recorded after checks.
+PyPI wheel SHA256:
+- macOS arm64: `f0e28d8ae309c75a4f2f3b9d8a91eee25107fcf2c21d1bd10ae103c1bd846a89`
+- Windows x86_64: `9edcb0b10b1284690afe19f67d287d3108eedb1355c6d857fdea8d463894308d`
+
+Both platform workflows passed isolated CI, installed-wheel smoke checks for `cooloo` and
+`cooloo-text`, package validation, OIDC upload, and final PyPI metadata/download hash
+verification. Fresh supported-platform installs and full manual GUI acceptance were not
+performed. The wheels bundle client 0.3.12 artifacts from client commit
+`76a040035a2a52c9bd6ad287572118de1f5f62ea`, built from source
+`930059e9c6dc3497dc82a89d1c7f8947a9c4d410`. SDK CI kept server commit
+`0a7d77e18efe9d44dc787cc27f7baf9e5e61d299` unchanged.
 
 # 0.1.12 — published: client 0.3.11 editor fixes (2026-10-28)
 

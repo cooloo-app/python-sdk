@@ -1,4 +1,16 @@
-# 0.1.14 — 64 KiB reports
+# 0.1.14 — published: 64 KiB reports (2026-12-12 UTC)
+
+Tag `v0.1.14` at `33b7833d65e9c0c9066f873a26ea46f7f0a488da`.
+[Build validation](https://github.com/cooloo-app/python-sdk/actions/runs/49020773423) and
+[publication / PyPI verification](https://github.com/cooloo-app/python-sdk/actions/runs/49021044933) passed.
+
+PyPI wheel SHA256:
+- macOS arm64: `5412b22b6ab99776a514e47f4d174add61d1ea7328b88e22068a786abc057c26`
+- Windows x86_64: `cd86a9ab9c252b4a2fa6f151b493bb7105401dcc53ed0cc3a04cd54d3a9af6c4`
+
+Verified both downloaded wheels in fresh environments: import, limit constant,
+`cooloo --json version`, `cooloo-text --help`. macOS also passed the full-size
+report loopback test. No manual desktop GUI acceptance.
 
 Exports `MAX_MESSAGE_BYTES`, keeps SEND timeouts active while writing larger inputs,
 and accepts complete JSONL events even for maximally escaped reports. Bundles

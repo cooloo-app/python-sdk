@@ -1,5 +1,5 @@
 """cooloo: Python API and launcher for the bundled GUI+CLI client."""
-from .client import Client, CoolooError, Message, MessageStream, SendOutcomeUnknown, SentResult
+from .client import MAX_MESSAGE_BYTES, Client, CoolooError, Message, MessageStream, SendOutcomeUnknown, SentResult
 
-__version__ = "0.1.13"
-__all__ = ["Client", "CoolooError", "Message", "MessageStream", "SendOutcomeUnknown", "SentResult"]
+__version__ = "0.1.14"
+__all__ = ["MAX_MESSAGE_BYTES", "Client", "CoolooError", "Message", "MessageStream", "SendOutcomeUnknown", "SentResult"]

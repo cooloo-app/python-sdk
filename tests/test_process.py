@@ -30,6 +30,13 @@ class ProcessTests(unittest.TestCase):
                         list(events)
                     self.assertIsNotNone(events._proc.poll())
 
+    def test_send_timeout_with_full_pipe(self):
+        with EventStream([sys.executable, '-c', 'import time; time.sleep(10)'],
+                         dict(os.environ), b'x' * 65536, .2, None, True) as events:
+            with self.assertRaises(SendOutcomeUnknown):
+                list(events)
+        self.assertFalse(any(t.is_alive() for t in events._threads))
+
     def test_send_unknown_timeout_and_eof(self):
         for script in ('import time; time.sleep(10)', 'pass'):
             with run_script(script, timeout=.15, sending=True) as events:

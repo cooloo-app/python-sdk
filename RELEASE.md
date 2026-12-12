@@ -1,3 +1,10 @@
+# 0.1.14 — 64 KiB reports
+
+Exports `MAX_MESSAGE_BYTES`, keeps SEND timeouts active while writing larger inputs,
+and accepts complete JSONL events even for maximally escaped reports. Bundles
+client 0.3.13 (`22e7817`, source `84635c4`); tested against server 0.3.9 (`487c049`).
+Upgrade older readers before writing messages larger than 4096 bytes.
+
 # 0.1.13 — published: client 0.3.12 SENT health-record fix (2026-11-26)
 
 Published SDK tag `v0.1.13` at source commit `716fe2d5ad45a2a53d349187709a5062a79a3b28`.

@@ -14,6 +14,10 @@ import uuid
 from typing import Iterator
 
 
+MAX_MESSAGE_BYTES = 65536
+_MAX_EVENT_BYTES = MAX_MESSAGE_BYTES * 6 + 1024  # JSON escapes, record and event headers
+
+
 class CoolooError(RuntimeError):
     def __init__(self, code: str, message: str):
         super().__init__(f"{code}: {message}")
@@ -96,14 +100,18 @@ class EventStream:
         except OSError as exc:
             raise CoolooError("process-start-failed", str(exc)) from exc
         self._threads = [threading.Thread(target=self._read_stdout, daemon=True), threading.Thread(target=self._read_stderr, daemon=True)]
+        # A report can exceed pipe capacity. Keep timeouts active during writes.
+        if payload is not None:
+            self._threads.append(threading.Thread(target=self._write_stdin, args=(payload,), daemon=True))
         for thread in self._threads:
             thread.start()
-        if payload is not None:
-            try:
-                self._proc.stdin.write(payload)  # bounded by SEND's 4096-byte limit
-                self._proc.stdin.close()
-            except (BrokenPipeError, OSError):
-                pass  # consume the structured error or process status
+
+    def _write_stdin(self, payload: bytes) -> None:
+        try:
+            with self._proc.stdin as pipe:
+                pipe.write(payload)
+        except OSError:
+            pass  # consume the structured error or process status
 
     def _put(self, event) -> None:
         while not self._stop_event.is_set():
@@ -116,10 +124,10 @@ class EventStream:
     def _read_stdout(self) -> None:
         try:
             while True:
-                line = self._proc.stdout.readline(131073)
+                line = self._proc.stdout.readline(_MAX_EVENT_BYTES + 1)
                 if not line:
                     break
-                if len(line) > 131072 or not line.endswith(b"\n"):
+                if len(line) > _MAX_EVENT_BYTES or not line.endswith(b"\n"):
                     raise CoolooError("protocol-error", "oversized or incomplete JSONL event")
                 try:
                     event = json.loads(line.decode("utf-8"))
@@ -290,8 +298,8 @@ class Client:
 
     def send(self, destination: str, content: str, *, message_id: str | None = None) -> int:
         payload = content.encode("utf-8")
-        if not 1 <= len(payload) <= 4096 or b"\0" in payload:
-            raise ValueError("content must be 1–4096 UTF-8 bytes without NUL")
+        if not 1 <= len(payload) <= MAX_MESSAGE_BYTES or b"\0" in payload:
+            raise ValueError(f"content must be 1–{MAX_MESSAGE_BYTES} UTF-8 bytes without NUL; got {len(payload)} bytes")
         mid = message_id or uuid.uuid4().hex
         if len(mid) != 32 or uuid.UUID(hex=mid).version != 4 or uuid.UUID(hex=mid).hex != mid:
             raise ValueError("message_id must be lowercase UUIDv4 hex")

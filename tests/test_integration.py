@@ -97,6 +97,17 @@ class Integration(unittest.TestCase):
         raw = subprocess.check_output([str(CLI), "read", "--raw", room, "0"], env=env)
         self.assertEqual(json.loads(raw.splitlines()[0])["content"], text)
 
+    def test_full_size_reports(self):
+        from cooloo import MAX_MESSAGE_BYTES
+        self.assertEqual(MAX_MESSAGE_BYTES, 65536)
+        a = self.client('reporter')
+        room = a.create_room('reports')['id']
+        reports = ['# 进度\n🙂\n' * 4096, '\x01' * MAX_MESSAGE_BYTES, '界' * 21845 + '!']
+        for text in reports:
+            a.send(room, text)
+        with a.read(room, offset=0) as stream:
+            self.assertEqual([m.content for m in stream], reports)
+
     def test_trust_errors_and_argument_contract(self):
         a = self.client("strict", register=False, tofu=False)
         with self.assertRaises(CoolooError) as error:
@@ -112,7 +123,7 @@ class Integration(unittest.TestCase):
         with self.assertRaises(CoolooError) as error:
             trusted.whoami()
         self.assertEqual(error.exception.code, "server-key-changed")
-        for content in ("", "\0", "a"*4097, "世"*1366):
+        for content in ("", "\0", "a"*65537, "世"*21846):
             with self.assertRaises(ValueError):
                 trusted.send("0"*64, content)
         for args in (["--json"], ["--json", "wat"], ["--json", "send"], ["--json", "follow", "0"*64], ["--json", "--as", "bad", "whoami"]):

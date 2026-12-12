@@ -1,11 +1,14 @@
-# cooloo Python API and GUI launcher — 0.1.13
+# cooloo Python API and GUI launcher — 0.1.14
 
-Thin wrapper around the bundled C GUI+CLI client and `cooloo-text` editor (0.3.12, JSONL schema 1).
+Thin wrapper around the bundled C GUI+CLI client and `cooloo-text` editor (0.3.13, JSONL schema 1).
 No Python Native/Noise implementation, SSH backend, daemon, or CLI-only distribution.
 Wheels target Windows x86_64 and macOS arm64. Python >=3.10.
 Licensed under MIT; bundled third-party components retain their own licenses.
 
-Version 0.1.13 refreshes the bundled client 0.3.12 binaries with the completed SENT health-record lifecycle fix.
+Version 0.1.14 supports reports up to `cooloo.MAX_MESSAGE_BYTES` (65536 UTF-8 bytes)
+as one message. Upgrade the server to 0.3.9+ and all readers to client 0.3.13+
+or SDK 0.1.14+ before using the larger limit. Oversize input raises `ValueError`;
+`Client.send()` never truncates or splits a report into multiple messages.
 
 ## Installation / launch
 
@@ -36,7 +39,7 @@ for the installed console entry point.
 With current client source, terminal trust confirmation requires this waiting
 launcher. Redirected input never confirms trust: verify the displayed fingerprint
 and explicitly use `-y/--tofu` for first-use automation. Changed pins still fail.
-Version 0.1.13 includes these native protections and the completed SENT health-record lifecycle fix in the
+Version 0.1.14 includes these native protections and the completed SENT health-record lifecycle fix in the
 bundled binaries pinned in `release-inputs.json`, together with the waiting launcher
 and module entry point.
 
@@ -119,7 +122,7 @@ claim: replay can occur; deduplicate by destination/end_offset and persist busin
 
 CoolooError exposes code/message. SendOutcomeUnknown means delivery may have happened;
 never blindly retry. A valid server acknowledgement returns end_offset. No guarantees of
-thread-safe shared Client usage. No shell execution; SEND uses UTF-8 stdin, max 4096 bytes.
+thread-safe shared Client usage. No shell execution; SEND uses UTF-8 stdin, max 65536 bytes.
 
 ## Automatic releases
 

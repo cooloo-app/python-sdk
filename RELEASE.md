@@ -1,3 +1,13 @@
+# 0.1.15 — prepared for publication: client 0.3.14 settings sync
+
+Bundles the existing macOS arm64 and Windows x86_64 `cooloo` and `cooloo-text`
+artifacts from client commit `fee02753e169a2a567175d53178a8ea977124d87`, built
+from `eb5ba80673da95d3062d67e244754a50389125f6`. The isolated test server remains
+`487c0498be6fe1f4ef0e32224de319aee2d6bed8`.
+
+The bundled client defaults GUI chat to local time and adds layered Identity and
+Room settings, multi-device synchronization, and device-local overrides. No Python API change.
+
 # 0.1.14 — published: 64 KiB reports (2026-12-12 UTC)
 
 Tag `v0.1.14` at `33b7833d65e9c0c9066f873a26ea46f7f0a488da`.

@@ -1,4 +1,18 @@
-# 0.1.15 — prepared for publication: client 0.3.14 settings sync
+# 0.1.15 — published: client 0.3.14 settings sync (2026-12-14 UTC)
+
+Tag `v0.1.15` at `5ef641744ed6b1812592290cd162fb7e695ed389`.
+[Build validation](https://github.com/cooloo-app/python-sdk/actions/runs/49308207370) passed.
+[Publication attempt 2](https://github.com/cooloo-app/python-sdk/actions/runs/49309820066/attempts/2)
+retried the macOS job in the same tag run after a hosted-runner capacity failure,
+retained the original Windows wheel, and passed OIDC upload and PyPI verification.
+
+PyPI wheel SHA-256:
+- `cooloo-0.1.15-py3-none-macosx_11_0_arm64.whl`: `cde752da326497e6ca39962c05dd0d5c56e1535f98bd6b51f6ab27f6b65d1c6d`
+- `cooloo-0.1.15-py3-none-win_amd64.whl`: `0ea3ab0e9fabe1c2cef251876354eb48124a4f100f2d21312872e21ca559f7ce`
+
+Both platforms passed installed-wheel `cooloo` and `cooloo-text` smoke checks in CI.
+PyPI metadata and downloaded wheel bytes match the publication artifacts. Fresh
+platform installs from PyPI and manual desktop GUI acceptance were not performed.
 
 Bundles the existing macOS arm64 and Windows x86_64 `cooloo` and `cooloo-text`
 artifacts from client commit `fee02753e169a2a567175d53178a8ea977124d87`, built

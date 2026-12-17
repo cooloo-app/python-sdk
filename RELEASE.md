@@ -1,3 +1,14 @@
+# 0.1.16 — prepared for publication: client 0.3.15 calendar-day history
+
+GUI history groups messages by the room's configured calendar day, displays
+reply dates across day boundaries, and refreshes day labels at midnight.
+The Python API is unchanged.
+
+Bundles `cooloo` and `cooloo-text` for macOS arm64 and Windows x86_64 from
+client artifact commit `1f60624467e5b5cba95aebfa7d669964b32d4851`, built from
+`bcce2b7bd65623a8109f7f5648301f7e192fc797`. The isolated test server remains
+`487c0498be6fe1f4ef0e32224de319aee2d6bed8`.
+
 # 0.1.15 — published: client 0.3.14 settings sync (2026-12-14 UTC)
 
 Tag `v0.1.15` at `5ef641744ed6b1812592290cd162fb7e695ed389`.

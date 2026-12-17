@@ -1,7 +1,7 @@
-# cooloo Python API and GUI launcher — 0.1.15
+# cooloo Python API and GUI launcher — 0.1.16
 
-Thin wrapper around the bundled C GUI+CLI client and `cooloo-text` editor (0.3.14, JSONL schema 1).
-The refreshed client defaults GUI chat to local time and adds layered Identity and Room settings with multi-device sync and device-local overrides. The Python API is unchanged.
+Thin wrapper around the bundled C GUI+CLI client and `cooloo-text` editor (0.3.15, JSONL schema 1).
+The refreshed GUI groups chat history by the room's configured calendar day, shows dates on cross-day replies, and refreshes day labels at midnight. The Python API is unchanged.
 No Python Native/Noise implementation, SSH backend, daemon, or CLI-only distribution.
 Wheels target Windows x86_64 and macOS arm64. Python >=3.10.
 Licensed under MIT; bundled third-party components retain their own licenses.

@@ -1,4 +1,17 @@
-# 0.1.16 — prepared for publication: client 0.3.15 calendar-day history
+# 0.1.16 — published: client 0.3.15 calendar-day history (2026-12-18 UTC)
+
+Tag `v0.1.16` at `af1dcd35cb00bbb2fab0ae5cc0ac1210de3f1bbf`.
+[Build validation](https://github.com/cooloo-app/python-sdk/actions/runs/50077812315/attempts/2)
+passed after retrying the macOS job and retaining the original Windows wheel.
+[Publication](https://github.com/cooloo-app/python-sdk/actions/runs/50233951369)
+passed both platforms' installed-wheel `cooloo` and `cooloo-text` smoke checks,
+OIDC upload and PyPI verification.
+
+PyPI metadata and downloaded files matched the publication artifacts (SHA-256):
+- `cooloo-0.1.16-py3-none-macosx_11_0_arm64.whl`: `4a1a4d58fa15bc98e2a29f3e9b46c12cdb6380f346a4f142177d0ab1c047578b`
+- `cooloo-0.1.16-py3-none-win_amd64.whl`: `cdaa8d518f14676d9331bf5997a4afcb9e34e00e6e12b07ae2c51b0c4ea717af`
+
+Fresh installs from PyPI and manual desktop GUI acceptance were not performed.
 
 GUI history groups messages by the room's configured calendar day, displays
 reply dates across day boundaries, and refreshes day labels at midnight.
